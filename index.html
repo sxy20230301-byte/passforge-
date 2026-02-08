@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PassForge — 密码生成器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1 class="logo">PassForge</h1>
+      <p class="tagline">本地生成 · 加密安全 · 不上传</p>
+    </header>
+
+    <main class="main">
+      <section class="card output-card">
+        <div class="output-row">
+          <output id="password-output" class="password-output" aria-live="polite">点击「生成密码」获取结果</output>
+          <div class="output-actions">
+            <button type="button" id="btn-copy" class="btn btn-secondary" disabled title="复制密码">
+              <span class="btn-icon" aria-hidden="true">📋</span>
+              <span class="btn-text">复制</span>
+            </button>
+            <button type="button" id="btn-regenerate" class="btn btn-secondary" disabled title="重新生成">
+              <span class="btn-icon" aria-hidden="true">🔄</span>
+              <span class="btn-text">再生成</span>
+            </button>
+          </div>
+        </div>
+        <div id="strength-bar" class="strength-bar" aria-hidden="true">
+          <div id="strength-fill" class="strength-fill"></div>
+        </div>
+        <p id="strength-label" class="strength-label" aria-live="polite"></p>
+      </section>
+
+      <section class="card config-card">
+        <h2 class="config-title">配置</h2>
+
+        <div class="field">
+          <label for="length" class="field-label">长度：<span id="length-value">16</span></label>
+          <input type="range" id="length" class="length-slider" min="8" max="64" value="16" step="1">
+        </div>
+
+        <div class="field">
+          <span class="field-label">字符类型</span>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-lower" class="checkbox" checked>
+              <span>小写 a–z</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-upper" class="checkbox" checked>
+              <span>大写 A–Z</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-number" class="checkbox" checked>
+              <span>数字 0–9</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-symbol" class="checkbox" checked>
+              <span>符号 !@#$%…</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">选项</span>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-no-ambiguous" class="checkbox">
+              <span>排除易混淆字符 (0/O, 1/l/I)</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-no-repeat" class="checkbox">
+              <span>不重复字符</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-min-types" class="checkbox" checked>
+              <span>至少包含 3 类字符</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" id="btn-generate" class="btn btn-primary">
+          <span class="btn-icon" aria-hidden="true">🔐</span>
+          <span class="btn-text">生成密码</span>
+        </button>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
