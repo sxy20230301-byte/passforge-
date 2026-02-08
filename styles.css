@@ -39,6 +39,21 @@ body {
   padding: 2rem 1rem 3rem;
   max-width: 520px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
 }
 
 .header {
@@ -61,6 +76,7 @@ body {
 }
 
 .main {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
